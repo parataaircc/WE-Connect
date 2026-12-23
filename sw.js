@@ -1,5 +1,5 @@
 // Cabin Report service worker — 앱 화면은 오프라인에서도 열리게 캐시, 데이터 요청은 항상 네트워크
-const CACHE = 'ccr-crew-v255';
+const CACHE = 'ccr-crew-v258';
 const DOCS_CACHE = 'we-docs';   // 문서(Cabin Crew Notice · WE: Together · 작성 안내) — 앱을 업데이트해도 지우지 않음 → 오프라인에서도 보임
 const ASSETS = ['./', 'index.html', 'style.css', 'common.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'logo-navy.png', 'symbol-white.png', 'symbol-navy.png'];
 // 설치: 서버의 최신 파일로 저장 (브라우저 캐시 건너뜀) — 하나가 실패해도 나머지는 저장
@@ -45,3 +45,10 @@ self.addEventListener('fetch', e => {
     return net.catch(() => caches.match('index.html'));
   }));
 });
+
+// 📱 휴대폰 알림 (Firebase Cloud Messaging) — 앱이 꺼져 있을 때 알림 표시는 Firebase가 처리, 누르면 해당 화면으로
+try {
+  importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
+  firebase.initializeApp({ apiKey: 'AIzaSyBVIdktZWkkI6dxCSkDHx-9DeVnb_E1lQQ', authDomain: 'we-connect-dc09b.firebaseapp.com', projectId: 'we-connect-dc09b', storageBucket: 'we-connect-dc09b.firebasestorage.app', messagingSenderId: '608669316604', appId: '1:608669316604:web:072e12ed56f130bf69ee79' });
+  firebase.messaging();
+} catch (e) {}   // 오프라인 등으로 못 불러와도 앱은 그대로 동작
