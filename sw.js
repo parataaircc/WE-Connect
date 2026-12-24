@@ -1,5 +1,5 @@
 // Cabin Report service worker — 앱 화면은 오프라인에서도 열리게 캐시, 데이터 요청은 항상 네트워크
-const CACHE = 'ccr-crew-v285';
+const CACHE = 'ccr-crew-v286';
 const DOCS_CACHE = 'we-docs';   // 문서(Cabin Crew Notice · WE: Together · 작성 안내) — 앱을 업데이트해도 지우지 않음 → 오프라인에서도 보임
 const ASSETS = ['./', 'index.html', 'style.css', 'common.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'logo-navy.png', 'symbol-white.png', 'symbol-navy.png'];
 // 설치: 서버의 최신 파일로 저장 (브라우저 캐시 건너뜀) — 하나가 실패해도 나머지는 저장
